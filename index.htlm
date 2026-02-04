@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabah Réservation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 50px;">
+
+    <h1>Réserver chez Sabah</h1>
+    <button onclick="reserver()" style="padding: 15px 30px; background: #24b47e; color: white; border: none; border-radius: 8px; font-size: 18px;">
+        Prendre rendez-vous
+    </button>
+
+    <script>
+        // Ta configuration Sabah
+        const supabaseUrl = 'https://unqikezqrsknsgzhbft.supabase.co'; //
+        // COLLE ICI ta clé qui commence par "sb_publis..." (voir ta photo 2)
+        const supabaseKey = 'TA_CLE_SB_PUBLISHABLE_ICI'; 
+        
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        async function reserver() {
+            const { error } = await _supabase
+                .from('Rendez_Vous') // Le nom de ta table
+                .insert([{ created_at: new Date() }]);
+
+            if (error) {
+                alert("Erreur : " + error.message);
+            } else {
+                alert("Génial ! Ton rendez-vous est enregistré dans Supabase !");
+            }
+        }
+    </script>
+</body>
+</html>
